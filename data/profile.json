@@ -1,0 +1,71 @@
+{
+  "full_name": "Mayur Nikumbh",
+  "current_role": "Python AI Automation Engineer",
+  "email": "nikumbhmayur4@gmail.com",
+  "phone": "",
+  "location": "Pune, Maharashtra, India",
+  "years_experience": 2.5,
+  "education": "BE Information Technology, Trinity Academy of Engineering, Pune (Expected 2027)",
+  "skills": [
+    "Python 3.10+",
+    "FastAPI",
+    "asyncio",
+    "aiohttp",
+    "SQLAlchemy 2.0",
+    "PostgreSQL",
+    "Docker",
+    "Pydantic v2",
+    "Playwright",
+    "LLM API Integration",
+    "Groq API",
+    "Claude API",
+    "LangChain",
+    "FAISS",
+    "RAG Pipelines",
+    "HuggingFace",
+    "Streamlit",
+    "Prompt Engineering",
+    "n8n",
+    "Apify",
+    "BeautifulSoup4",
+    "GitHub Actions",
+    "CI/CD",
+    "REST APIs"
+  ],
+  "key_projects": [
+    "Lead Generation Automation System: Apify scrapers, async Python, FastAPI, PostgreSQL, Docker, n8n orchestration.",
+    "AI Document Intelligence System: Claude API OCR pipeline, pdfplumber, FastAPI, Render.com deployment, GitHub Actions CI/CD, 38 tests.",
+    "FreightGuard v3: 29-module async freight invoice audit pipeline, IMAP PDF ingestion, AI extraction, overcharge detection, automated email reports.",
+    "Gen AI Course Delivery: Taught LLMs, Prompt Engineering, Gen AI APIs, Image Generation, Ethics to BCA students at Indira College Pune.",
+    "Quiz Portal: MHT-CET style web app, Firebase Firestore leaderboard, GitHub Pages."
+  ],
+  "target_roles": [
+    "Python Backend Engineer",
+    "AI Automation Engineer",
+    "Python Developer",
+    "Backend Developer"
+  ],
+  "target_locations": [
+    "Remote",
+    "US",
+    "UK",
+    "Australia",
+    "India"
+  ],
+  "min_salary_usd": 60000,
+  "min_match_score": 80,
+  "notice_period": "Immediate",
+  "visa_sponsorship_needed": false,
+  "willing_to_relocate": false,
+  "blacklisted_companies": [],
+  "resume_path": "data/resume.pdf",
+  "salary_expectation_usd": "60000-80000",
+  "custom_answers": {
+    "notice period": "Immediate - available to start immediately.",
+    "visa": "No visa sponsorship required.",
+    "sponsorship": "No sponsorship required.",
+    "salary": "Targeting $60,000-$80,000 USD annually for remote roles.",
+    "years of experience": "2.5 years of professional Python development.",
+    "default_fallback": "Please refer to my attached resume for details."
+  }
+}

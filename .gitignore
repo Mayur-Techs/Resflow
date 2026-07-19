@@ -1,0 +1,10 @@
+.env
+data/resume.pdf
+data/applied_jobs.db
+credentials/
+logs/
+__pycache__/
+*.pyc
+.venv/
+venv/
+

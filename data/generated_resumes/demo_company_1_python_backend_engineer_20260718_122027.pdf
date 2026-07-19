@@ -1,0 +1,100 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1753 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(Mayur Nikumbh) Tj
+T*
+(nikumbhmayur4@gmail.com |  | Pune, Maharashtra, India) Tj
+T*
+() Tj
+T*
+(Summary) Tj
+T*
+(Python AI Automation Engineer with 2.5 years of experience building async backends,) Tj
+T*
+(automation systems, LLM integrations, and production workflows. Tailored for Python Backend) Tj
+T*
+(Engineer at Demo Company 1, with emphasis on reliable Python delivery, API integrations,) Tj
+T*
+(Playwright automation, and data-backed execution.) Tj
+T*
+() Tj
+T*
+(Core Skills) Tj
+T*
+(FastAPI, asyncio, PostgreSQL, Docker, Playwright, LLM API Integration) Tj
+T*
+() Tj
+T*
+(Projects) Tj
+T*
+(- Lead Generation Automation System: Apify scrapers, async Python, FastAPI, PostgreSQL,) Tj
+T*
+(Docker, n8n orchestration.) Tj
+T*
+(- AI Document Intelligence System: Claude API OCR pipeline, pdfplumber, FastAPI, Render.com) Tj
+T*
+(deployment, GitHub Actions CI/CD, 38 tests.) Tj
+T*
+(- FreightGuard v3: 29-module async freight invoice audit pipeline, IMAP PDF ingestion, AI) Tj
+T*
+(extraction, overcharge detection, automated email reports.) Tj
+T*
+(- Gen AI Course Delivery: Taught LLMs, Prompt Engineering, Gen AI APIs, Image Generation,) Tj
+T*
+(Ethics to BCA students at Indira College Pune.) Tj
+T*
+() Tj
+T*
+(Experience Highlights) Tj
+T*
+(- Built async Python automation pipelines using FastAPI, aiohttp, Playwright, Docker, and) Tj
+T*
+(API integrations.) Tj
+T*
+(- Designed LLM-powered workflows for document intelligence, extraction, scoring, and) Tj
+T*
+(operational automation.) Tj
+T*
+(- Delivered CI/CD-backed deployments and maintainable backend services with structured) Tj
+T*
+(validation and testing.) Tj
+T*
+() Tj
+T*
+(Education) Tj
+T*
+(BE Information Technology, Trinity Academy of Engineering, Pune \(Expected 2027\)) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2116
+%%EOF

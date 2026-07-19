@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resflow Control</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Resflow Control</h1>
+      <p id="profileLine">Loading profile...</p>
+    </div>
+    <div class="run-status">
+      <span id="statusDot" class="dot idle"></span>
+      <span id="runStatus">idle</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <div class="section-head">
+        <h2>Run Setup</h2>
+        <button id="refreshBtn" class="secondary">Refresh</button>
+      </div>
+
+      <label>
+        Roles
+        <textarea id="roles" rows="3"></textarea>
+      </label>
+
+      <label>
+        Locations
+        <textarea id="locations" rows="2"></textarea>
+      </label>
+
+      <div class="grid-2">
+        <label>
+          Max applies
+          <input id="maxApplications" type="number" min="1" max="30" value="5">
+        </label>
+        <label>
+          Runtime minutes
+          <input id="durationMinutes" type="number" min="1" max="480" value="60">
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          Minimum score
+          <input id="minScore" type="number" min="0" max="100" value="80">
+        </label>
+        <label>
+          Resume
+          <select id="resumeSelect"></select>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Boards</legend>
+        <label class="check"><input type="checkbox" id="boardLinkedin" checked> LinkedIn</label>
+        <label class="check muted"><input type="checkbox" id="boardIndeed" disabled> Indeed</label>
+        <label class="check muted"><input type="checkbox" id="boardCompany" disabled> Company sites</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mode</legend>
+        <label class="check"><input type="checkbox" id="dryRun" checked> Dry run</label>
+        <label class="check"><input type="checkbox" id="safeMode" checked> Safe mode</label>
+        <label class="check"><input type="checkbox" id="tailorResume" checked> Tailor resume per job</label>
+      </fieldset>
+
+      <label>
+        Job description seed
+        <textarea id="jobDescription" rows="6" placeholder="Paste a target job description for dry-run testing or resume tailoring."></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="startBtn" class="primary">Start Run</button>
+        <button id="stopBtn" class="danger">Stop</button>
+        <button id="tailorBtn" class="secondary">Tailor Resume</button>
+      </div>
+      <p id="actionMessage" class="message"></p>
+    </section>
+
+    <section class="panel readiness">
+      <div class="section-head">
+        <h2>Readiness</h2>
+        <span id="liveReady" class="pill">checking</span>
+      </div>
+      <div id="checks" class="checks"></div>
+    </section>
+
+    <section class="panel metrics">
+      <h2>Run Metrics</h2>
+      <div class="metric-grid">
+        <div><span id="metricDiscovered">0</span><small>Discovered</small></div>
+        <div><span id="metricApplied">0</span><small>Applied</small></div>
+        <div><span id="metricSkipped">0</span><small>Skipped</small></div>
+        <div><span id="metricFailed">0</span><small>Failed</small></div>
+      </div>
+    </section>
+
+    <section class="panel logs">
+      <div class="section-head">
+        <h2>Live Logs</h2>
+        <button id="clearLogsBtn" class="secondary">Clear</button>
+      </div>
+      <pre id="logs"></pre>
+    </section>
+
+    <section class="panel applications">
+      <div class="section-head">
+        <h2>Applications</h2>
+        <button id="reloadAppsBtn" class="secondary">Reload</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Resume</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
