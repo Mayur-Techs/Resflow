@@ -190,6 +190,13 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .pill.ok { background: #e6f5ef; color: var(--green); }
 .pill.bad { background: #fff1f1; color: var(--red); }
 
+.ready-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
 .checks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -285,4 +292,3 @@ th {
   }
   .grid-2, .metric-grid { grid-template-columns: 1fr; }
 }
-

@@ -8,7 +8,7 @@ import logging
 import uuid
 from collections import deque
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
@@ -178,7 +178,7 @@ class RunManager:
                 title=role,
                 company=company,
                 description=description,
-                apply_url=f"https://example.com/jobs/{index}",
+                apply_url=f"https://example.com/jobs/{run_id}/{index}",
                 source_board="DryRun",
             )
             self.state.discovered += 1
@@ -297,12 +297,22 @@ class RunManager:
     def _resume_path(self, selected_resume: str) -> Path:
         """Resolve a selected resume name to a safe local path."""
         candidate = Path(selected_resume)
-        if candidate.is_absolute() and candidate.exists():
-            return candidate
+        root_resolved = self.root.resolve()
+        if candidate.is_absolute():
+            try:
+                resolved_candidate = candidate.resolve()
+            except OSError:
+                resolved_candidate = candidate
+            if resolved_candidate.exists() and root_resolved in resolved_candidate.parents:
+                return resolved_candidate
         for directory in [self.root, self.root / "data", self.root / "data" / "generated_resumes"]:
             path = directory / selected_resume
-            if path.exists():
-                return path
+            try:
+                resolved_path = path.resolve()
+            except OSError:
+                continue
+            if resolved_path.exists() and root_resolved in resolved_path.parents:
+                return resolved_path
         default_path = self.root / "data" / "resume.pdf"
         if default_path.exists():
             return default_path
@@ -318,13 +328,13 @@ def run_config_from_payload(payload: dict[str, object]) -> RunConfig:
         roles=roles,
         locations=locations,
         boards=boards,
-        max_applications=max(1, min(30, int(payload.get("max_applications", 5)))),
-        duration_minutes=max(1, min(480, int(payload.get("duration_minutes", 60)))),
-        min_match_score=max(0, min(100, int(payload.get("min_match_score", 80)))),
-        safe_mode=bool(payload.get("safe_mode", True)),
+        max_applications=_int_range(payload.get("max_applications"), default=5, minimum=1, maximum=30),
+        duration_minutes=_int_range(payload.get("duration_minutes"), default=60, minimum=1, maximum=480),
+        min_match_score=_int_range(payload.get("min_match_score"), default=80, minimum=0, maximum=100),
+        safe_mode=_bool(payload.get("safe_mode"), default=True),
         selected_resume=str(payload.get("selected_resume", "resume.pdf")),
-        tailor_resume=bool(payload.get("tailor_resume", True)),
-        dry_run=bool(payload.get("dry_run", True)),
+        tailor_resume=_bool(payload.get("tailor_resume"), default=True),
+        dry_run=_bool(payload.get("dry_run"), default=True),
         job_description=str(payload.get("job_description", "")),
     )
 
@@ -336,6 +346,30 @@ def _string_list(value: object) -> list[str]:
     if isinstance(value, str):
         return [part.strip() for part in value.replace("\n", ",").split(",") if part.strip()]
     return []
+
+
+def _int_range(value: object, default: int, minimum: int, maximum: int) -> int:
+    """Parse an integer and clamp it to an allowed range."""
+    try:
+        parsed = int(str(value)) if value is not None else default
+    except (TypeError, ValueError):
+        parsed = default
+    return max(minimum, min(maximum, parsed))
+
+
+def _bool(value: object, default: bool) -> bool:
+    """Parse booleans from JSON or form-style values."""
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+        if normalized in {"1", "true", "yes", "on"}:
+            return True
+        if normalized in {"0", "false", "no", "off"}:
+            return False
+    return default
 
 
 def encode_event(data: dict[str, object] | str) -> str:

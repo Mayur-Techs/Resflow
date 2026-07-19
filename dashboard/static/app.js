@@ -66,6 +66,9 @@ function renderStatus(data) {
   const liveReady = $("liveReady");
   liveReady.textContent = data.live_ready ? "live ready" : "setup needed";
   liveReady.className = `pill ${data.live_ready ? "ok" : "bad"}`;
+  renderPill("applyReady", "apply", data.apply_ready);
+  renderPill("sheetsReady", "sheets", data.sheets_ready);
+  renderPill("inboxReady", "inbox", data.inbox_ready);
 
   $("checks").innerHTML = "";
   data.checks.forEach((check) => {
@@ -75,6 +78,12 @@ function renderStatus(data) {
     $("checks").appendChild(row);
   });
   renderRun(data.run);
+}
+
+function renderPill(id, label, ok) {
+  const element = $(id);
+  element.textContent = `${label}: ${ok ? "ready" : "missing"}`;
+  element.className = `pill ${ok ? "ok" : "bad"}`;
 }
 
 function renderRun(run) {
@@ -178,4 +187,3 @@ function wire() {
 wire();
 loadStatus().then(loadApplications).catch((error) => setMessage(error.message));
 connectEvents();
-

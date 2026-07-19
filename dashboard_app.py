@@ -43,11 +43,23 @@ def readiness() -> dict[str, object]:
         checks.append({"name": key, "ok": bool(value) and "your_" not in value and value != "x", "detail": "configured" if value else "missing"})
     checks.append({"name": "Profile", "ok": (ROOT / "data" / "profile.json").exists(), "detail": "data/profile.json"})
     checks.append({"name": "Resume", "ok": (ROOT / "data" / "resume.pdf").exists(), "detail": "data/resume.pdf"})
-    checks.append({"name": "Google credentials", "ok": (ROOT / "credentials" / "google_credentials.json").exists(), "detail": "credentials/google_credentials.json"})
-    checks.append({"name": "Gmail token", "ok": (ROOT / "credentials" / "gmail_oauth_token.json").exists(), "detail": "credentials/gmail_oauth_token.json"})
+    google_credentials_ok = (ROOT / "credentials" / "google_credentials.json").exists()
+    gmail_token_ok = (ROOT / "credentials" / "gmail_oauth_token.json").exists()
+    checks.append({"name": "Google credentials", "ok": google_credentials_ok, "detail": "credentials/google_credentials.json"})
+    checks.append({"name": "Gmail token", "ok": gmail_token_ok, "detail": "credentials/gmail_oauth_token.json"})
     checks.append({"name": "Virtualenv", "ok": (ROOT / ".venv" / "Scripts" / "python.exe").exists(), "detail": ".venv/Scripts/python.exe"})
-    live_ready = all(bool(check["ok"]) for check in checks if check["name"] in REQUIRED_ENV_KEYS + [".env", "Profile", "Resume", "Virtualenv"])
-    return {"checks": checks, "live_ready": live_ready, "env_present": bool(env)}
+    apply_ready = all(bool(check["ok"]) for check in checks if check["name"] in [".env", "GROQ_API_KEY", "DISCORD_WEBHOOK_URL", "LINKEDIN_EMAIL", "LINKEDIN_PASSWORD", "Profile", "Resume", "Virtualenv"])
+    sheets_ready = bool(env.get("GOOGLE_SHEETS_ID")) and google_credentials_ok
+    inbox_ready = google_credentials_ok and gmail_token_ok
+    live_ready = apply_ready and sheets_ready
+    return {
+        "checks": checks,
+        "live_ready": live_ready,
+        "apply_ready": apply_ready,
+        "sheets_ready": sheets_ready,
+        "inbox_ready": inbox_ready,
+        "env_present": bool(env),
+    }
 
 
 def settings_or_demo() -> Settings:
@@ -92,6 +104,24 @@ def list_resumes() -> list[dict[str, object]]:
     return resumes
 
 
+def resolve_resume_path(selected_resume: str) -> Path:
+    """Resolve a dashboard-selected resume under the project root."""
+    raw = selected_resume.strip()
+    candidates = [ROOT / raw, ROOT / "data" / raw, ROOT / "data" / "generated_resumes" / raw]
+    root_resolved = ROOT.resolve()
+    for candidate in candidates:
+        try:
+            resolved = candidate.resolve()
+        except OSError:
+            continue
+        if resolved.exists() and root_resolved in resolved.parents:
+            return resolved
+    default_path = (ROOT / "data" / "resume.pdf").resolve()
+    if default_path.exists():
+        return default_path
+    raise web.HTTPBadRequest(text="Selected resume was not found inside the project.")
+
+
 def create_app() -> web.Application:
     """Create the local dashboard app."""
     app = web.Application()
@@ -126,7 +156,8 @@ def create_app() -> web.Application:
         if not isinstance(payload, dict):
             raise web.HTTPBadRequest(text="JSON object required")
         config = run_config_from_payload(payload)
-        if not config.dry_run and not bool(readiness()["live_ready"]):
+        ready = readiness()
+        if not config.dry_run and not bool(ready["live_ready"]):
             raise web.HTTPBadRequest(text="Live run is not ready. Complete .env and required files first.")
         state = await manager.start(config)
         return web.json_response(manager.snapshot() | {"run_id": state.run_id})
@@ -145,9 +176,7 @@ def create_app() -> web.Application:
         role = str(payload.get("role", "Target Role"))
         company = str(payload.get("company", "Target Company"))
         description = str(payload.get("job_description", ""))
-        base_resume = ROOT / selected_resume
-        if not base_resume.exists():
-            base_resume = ROOT / "data" / "resume.pdf"
+        base_resume = resolve_resume_path(selected_resume)
         tailored = await ResumeTailor(profile, settings.GROQ_API_KEY).tailor(role, company, description, base_resume)
         return web.json_response({"markdown_path": str(tailored.markdown_path), "pdf_path": str(tailored.pdf_path), "name": tailored.pdf_path.name})
 
