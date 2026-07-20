@@ -22,19 +22,20 @@ Install safe Fable/Mythos-style workflow capabilities, audit the Resflow job aut
 - **Status:** complete
 
 ### Phase 4: Verification
-- [ ] Run compile/import checks.
-- [ ] Run dashboard dry-run/API checks.
-- [ ] Run source scans for unsafe patterns.
-- **Status:** in_progress
+- [x] Run compile/import checks.
+- [x] Run dashboard dry-run/API checks.
+- [x] Run source scans for unsafe patterns.
+- **Status:** complete
 
 ### Phase 5: Final Report
-- [ ] Summarize installed capabilities.
-- [ ] Summarize audit findings and fixes.
-- [ ] State remaining blockers for live LinkedIn/apply mode.
-- **Status:** pending
+- [x] Summarize installed capabilities.
+- [x] Summarize audit findings and fixes.
+- [x] State remaining blockers for live LinkedIn/apply mode.
+- **Status:** complete
 
 ## Errors Encountered
 | Error | Attempt | Resolution |
 |---|---|---|
 | Project `.codex` was read-only for new skills | Tried project-scoped skill creation | Created validated skills in global `C:\Users\MAYUR\.codex\skills` |
 | PyYAML missing for validator | Ran quick validator with base Python | Installed PyYAML into local `.venv` and validated skills |
+| Browser launch is restricted in this sandbox | Playwright Chromium launch failed with EPERM earlier | Kept live browser automation gated and verified API dry-run flow instead |

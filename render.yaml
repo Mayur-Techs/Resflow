@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: resflow-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python dashboard_app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: CLOUD_MODE
+        value: "True"
+      - key: SAFE_MODE
+        value: "True"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DISCORD_WEBHOOK_URL
+        sync: false
+      - key: GOOGLE_SHEETS_ID
+        sync: false
+      - key: LINKEDIN_EMAIL
+        sync: false
+      - key: LINKEDIN_PASSWORD
+        sync: false
+

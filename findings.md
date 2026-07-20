@@ -20,3 +20,20 @@
 - Dry-run records reused deterministic `https://example.com/jobs/{index}` URLs, causing repeated dry runs to collide on `url_hash`.
 - Readiness had one coarse `live_ready` value and did not clearly separate apply readiness, Sheets readiness, and inbox readiness.
 - Generated resumes and failed temp clone folders should be ignored by git.
+- Cloud deployment needed explicit `HOST`/`PORT`, `/healthz`, environment-variable readiness, and a guard that blocks live browser automation in hosted mode.
+
+## Fixes Applied
+- Added typed boolean and integer parsing for dashboard payloads.
+- Added root-contained resume resolution for live and tailoring paths.
+- Added run-specific dry-run URLs.
+- Added separate readiness flags for apply automation, Sheets tracking, and inbox monitoring.
+- Updated dashboard UI to show readiness lanes.
+- Updated `.gitignore` for generated files, caches, local secrets, logs, and temporary agent folders.
+- Added cloud-safe mode, health checks, Render blueprint, runtime pin, README, cloud deployment guide, and API smoke test.
+
+## Remaining Live Blockers
+- `.env` is not present.
+- API keys and LinkedIn credentials are not configured.
+- Google service credentials and Gmail OAuth token are not present.
+- Live browser applying should be tested locally only after dry-run validation succeeds.
+- Free cloud deployment should run dashboard/dry-run flows only; visible browser applying remains a local-runner responsibility.
